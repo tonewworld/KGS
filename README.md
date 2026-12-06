@@ -112,6 +112,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 详细拆分与每日验收见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
+**每个任务的可执行任务书在 [`docs/tasks/`](docs/tasks/README.md)**——领活时整篇贴给 agent，不要只给标题。
+
 ---
 
 ## 6. 验收方式
