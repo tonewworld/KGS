@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KGS</string>
+    <string name="home_placeholder">KGS shell skeleton\n\n替换本页面：HomeView + FocusEngine</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "color.bg": "#0B0D10",
+  "color.surface": "#151A21",
+  "color.text": "#F2F5F8",
+  "color.textMuted": "#93A1B0",
+  "color.accent": "#5AC8FA",
+  "dim.cardRadius": "18",
+  "dim.cardGap": "12",
+  "dim.focusScale": "1.06",
+  "motion.focusMs": "140"
+}
