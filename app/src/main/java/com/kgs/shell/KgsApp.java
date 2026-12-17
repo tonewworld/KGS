@@ -2,15 +2,22 @@ package com.kgs.shell;
 
 import android.app.Application;
 
-/**
- * Application entry point. Keep this class thin: no business logic, no static singletons
- * with Context unless they are explicitly scoped.
- */
+import com.kgs.shell.data.DefaultGameRepository;
+import com.kgs.shell.data.GameRepository;
+
+/** Starts the shared library before the first activity without waiting for package queries. */
 public class KgsApp extends Application {
+    private DefaultGameRepository repository;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        // TODO(M2): initialise the repository / database here once the data layer exists.
+        repository = DefaultGameRepository.get(this);
+        repository.refreshAsync();
+    }
+
+    /** Expose the same snapshots to the home screen and settings across activity recreation. */
+    public GameRepository getGameRepository() {
+        return repository;
     }
 }

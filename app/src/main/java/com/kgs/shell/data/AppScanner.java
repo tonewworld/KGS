@@ -68,8 +68,11 @@ public final class AppScanner {
         List<GameItem> items = new ArrayList<>();
 
         for (ResolveInfo info : resolved) {
+            if (info == null || info.activityInfo == null) {
+                continue;
+            }
             ApplicationInfo appInfo = info.activityInfo.applicationInfo;
-            if (appInfo == null || self.equals(appInfo.packageName)) {
+            if (appInfo == null || appInfo.packageName == null || self.equals(appInfo.packageName)) {
                 continue;
             }
             if (!seen.add(appInfo.packageName)) {

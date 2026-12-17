@@ -2,21 +2,18 @@ package com.kgs.shell.data;
 
 import java.util.List;
 
-/**
- * Read model for the library. Implementations must not block the main thread in
- * {@link #refresh()}; the UI layer calls it from a background executor and posts results back.
- */
+/** Shared game library. UI code reads snapshots and requests scans off the main thread. */
 public interface GameRepository {
 
-    /** Last known snapshot, possibly empty. Never null. */
+    /** Immutable visible items in scanner order, empty until the first successful scan. */
     List<GameItem> getCached();
 
-    /** Re-scans installed packages and updates the cache. Blocking. */
+    /** Block a background caller until the scan completes. On scan failure keep the last good snapshot. */
     List<GameItem> refresh();
 
-    /** Persists a user override (hidden / pinned / custom order). */
+    /** Refilter the last scan immediately and persist the override without querying packages again. */
     void setHidden(String packageName, boolean hidden);
 
-    /** Package names the user chose to hide from the home screen. */
+    /** Immutable snapshot of hidden names. Saved preferences are loaded during startup refresh. */
     List<String> hiddenPackages();
 }
