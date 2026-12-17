@@ -1,7 +1,11 @@
 package com.kgs.shell.ui;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.BatteryManager;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -17,18 +21,24 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.kgs.shell.KgsApp;
 import com.kgs.shell.R;
 import com.kgs.shell.core.focus.FocusDirection;
-import com.kgs.shell.data.GameItem;
+import com.kgs.shell.data.GameRepository;
+import com.kgs.shell.ui.home.HomeCard;
+import com.kgs.shell.ui.home.HomeRow;
+import com.kgs.shell.ui.home.HomeRowBuilder;
 import com.kgs.shell.ui.home.HomeView;
 import com.kgs.shell.ui.input.InputRouter;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** Single shell activity. The same commands drive hardware, touch and the system back gesture. */
 public final class MainActivity extends AppCompatActivity implements InputRouter.Callback {
     private static final String TAG = "KGS";
+    private static final String STATE_FOCUS = "home.focus";
+    private boolean hasStarted;
+    private int generation;
     private HomeView home;
     private InputRouter input;
 
@@ -54,28 +64,74 @@ public final class MainActivity extends AppCompatActivity implements InputRouter
             current.setText(home.getFocusedTitle());
             Log.d(TAG, "focus: " + id);
         });
-        home.setActivationListener(item -> {
-            Log.i(TAG, "activate: " + item.packageName);
-            Toast.makeText(this, item.packageName, Toast.LENGTH_SHORT).show();
-        });
+        home.setActivationListener(this::activate);
+        if (savedInstanceState != null) {
+            home.focus(savedInstanceState.getString(STATE_FOCUS));
+        }
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 onBack();
             }
         });
-        home.setItems(previewGrid());
     }
 
-    // M2 only: exercise the complete input path even on an emulator without games.
-    private List<GameItem> previewGrid() {
-        String[] names = {"休闲游戏", "极速赛车", "星际旅行", "方块世界", "街机合集", "节奏音律"};
-        List<GameItem> data = new ArrayList<>();
-        for (int i = 0; i < 16; i++) {
-            String title = names[i % names.length] + (i < names.length ? "" : " " + (1 + i / names.length));
-            data.add(new GameItem("preview.game" + i, title, true, 0, 0, 0, null));
+    @Override
+    protected void onStart() {
+        super.onStart();
+        int request = ++generation;
+        GameRepository repository = ((KgsApp) getApplication()).getGameRepository();
+        repository.readAsync(hasStarted, (items, success) -> {
+            List<HomeRow> rows = HomeRowBuilder.build(items, System.currentTimeMillis());
+            runOnUiThread(() -> {
+                if (generation != request || isFinishing() || isDestroyed()) {
+                    return;
+                }
+                home.setRows(rows);
+                if (!success) {
+                    home.showScanError();
+                }
+                Log.i(TAG, "rows: recent=" + count(rows, "recent") + ", games=" + count(rows, "games")
+                        + ", tools=" + count(rows, "tools"));
+            });
+        });
+        hasStarted = true;
+    }
+
+    private static int count(List<HomeRow> rows, String id) {
+        for (HomeRow row : rows) {
+            if (id.equals(row.id)) {
+                return row.cards.size();
+            }
         }
-        return data;
+        return 0;
+    }
+
+    @Override
+    protected void onStop() {
+        generation++;
+        super.onStop();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        state.putString(STATE_FOCUS, home.getFocusedId());
+        super.onSaveInstanceState(state);
+    }
+
+    private void activate(HomeCard card) {
+        if (card.kind == HomeCard.Kind.ACTION) {
+            Log.i(TAG, "activate: " + card.id);
+            try {
+                startActivity(new Intent(Settings.ACTION_SETTINGS));
+            } catch (ActivityNotFoundException | SecurityException e) {
+                Toast.makeText(this, R.string.kgs_settings_unavailable, Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
+        // TODO(M5): replace the package confirmation with game details and explicit launch.
+        Log.i(TAG, "activate: " + card.packageName);
+        Toast.makeText(this, card.packageName, Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -88,6 +144,10 @@ public final class MainActivity extends AppCompatActivity implements InputRouter
         level.setVisibility(available ? View.VISIBLE : View.GONE);
         if (available) {
             level.setText(getString(R.string.kgs_charge, charge));
+            Drawable meter = level.getCompoundDrawablesRelative()[2];
+            if (meter != null) {
+                meter.setLevel(charge * 100);
+            }
         }
     }
 

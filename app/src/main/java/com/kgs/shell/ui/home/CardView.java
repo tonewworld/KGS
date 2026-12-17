@@ -90,7 +90,7 @@ public final class CardView extends FrameLayout {
         float scale = active ? CardSpec.FOCUS_SCALE : 1f;
         setScaleX(scale);
         setScaleY(scale);
-        setAlpha(active ? 1f : 0.55f);
+        setAlpha(active ? 1f : 0.90f);
         setElevation(dp(this, active ? 6 : 0));
         surface.setStroke(dp(this, active ? 2 : 1), active ? 0xFF85E7D3 : 0x21FFFFFF);
     }

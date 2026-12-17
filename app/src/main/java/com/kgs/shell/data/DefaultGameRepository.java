@@ -13,6 +13,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.function.BiConsumer;
 
 /** Process-wide game library. Only the worker touches PackageManager and SharedPreferences. */
 public final class DefaultGameRepository implements GameRepository {
@@ -25,6 +26,7 @@ public final class DefaultGameRepository implements GameRepository {
     private final AppScanner scanner;
     private final GameLibraryCache cache = new GameLibraryCache();
     private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "kgs-library"));
+    private boolean lastScanSucceeded;
     private SharedPreferences preferences; // Worker-confined.
 
     /** Retain the application context only, even when the caller is an activity. */
@@ -66,6 +68,16 @@ public final class DefaultGameRepository implements GameRepository {
         }
     }
 
+    @Override
+    public void readAsync(boolean rescan, BiConsumer<List<GameItem>, Boolean> callback) {
+        worker.execute(() -> {
+            if (rescan) {
+                scan();
+            }
+            callback.accept(getCached(), lastScanSucceeded);
+        });
+    }
+
     private List<GameItem> scan() {
         try {
             loadPreferences();
@@ -78,8 +90,10 @@ public final class DefaultGameRepository implements GameRepository {
             }
             List<GameItem> visible = cache.replace(installed);
             Log.i(TAG, "scan: launchable=" + installed.size() + ", games=" + games + ", visible=" + visible.size());
+            lastScanSucceeded = true;
             return visible;
         } catch (RuntimeException e) {
+            lastScanSucceeded = false;
             Log.w(TAG, "scan failed", e);
             return getCached();
         }

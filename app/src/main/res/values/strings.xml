@@ -7,4 +7,9 @@
     <string name="kgs_empty">游戏库里还没有游戏</string>
     <string name="kgs_loading">正在整理游戏库…</string>
     <string name="kgs_charge">%1$d%%</string>
+    <string name="kgs_empty_hint">安装游戏后，回到桌面就能看到它。</string>
+    <string name="kgs_scan_failed">暂时无法读取游戏库</string>
+    <string name="kgs_retry_hint">请返回桌面重试。</string>
+    <string name="kgs_settings_unavailable">此设备无法打开系统设置</string>
+    <string name="kgs_position">%1$d / %2$d</string>
 </resources>

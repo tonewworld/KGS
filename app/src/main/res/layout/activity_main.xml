@@ -21,7 +21,8 @@
             <TextView
                 android:id="@+id/kgs_brand_caption"
                 android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                android:paddingStart="14dp" android:text="@string/kgs_shell" android:singleLine="true"
+                android:paddingStart="14dp" android:text="@string/kgs_shell"
+                android:singleLine="true" android:ellipsize="end"
                 android:textSize="13sp" android:textColor="#BBCBDD" android:letterSpacing="0.1"/>
             <TextClock
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -30,7 +31,7 @@
                 android:textColor="#FFFFFF" />
             <TextView
                 android:id="@+id/kgs_battery" style="@style/KgsHint"
-                android:drawableEnd="@drawable/kgs_battery" android:visibility="gone" />
+                android:drawableEnd="@drawable/kgs_charge_meter" android:visibility="gone" />
         </LinearLayout>
 
         <com.kgs.shell.ui.home.HomeView
