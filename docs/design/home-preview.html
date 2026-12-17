@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KGS 桌面设计预览 · 示例数据</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b111c;color:#f6f9ff;font:16px "PingFang SC","Microsoft YaHei",sans-serif;display:grid;min-height:100vh;place-content:center;gap:16px}
+#screen{position:relative;overflow:hidden;touch-action:none;}
+main{width:960px;height:540px;position:absolute;transform-origin:top left;background:linear-gradient(135deg,#263c58,#101828);user-select:none}
+header,footer,section,h2,aside,nav,button{display:flex;align-items:center}
+header{height:58px;margin:0 48px;gap:6px}
+header strong{font:italic 900 23px "Arial Black",sans-serif;letter-spacing:1px}
+header em{font:13px "PingFang SC",sans-serif;margin-left:8px;letter-spacing:1.3px;color:#bbcbdd;flex:1}
+time{font-size:17px;font-weight:500}
+header small{font-size:13px;margin-left:10px}
+footer{position:absolute;bottom:0;left:48px;right:48px;border-top:1px solid #ffffff33;height:49px;font-size:13px;color:#eef1ff;gap:6px}
+footer span{flex:1;font-size:15px;margin-left:3px}
+footer svg:not(:first-child){margin-left:10px}
+#viewport{height:433px;position:relative;overflow:hidden}
+#content{position:absolute;inset:0;transition:transform .18s ease-out}
+section{height:32px;margin:0 48px 12px;justify-content:space-between;}
+section span{font-size:14px;color:#bbcbdd;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:0;gap:9px}
+.shelf{display:flex;gap:12px;padding-left:48px;transition:transform .18s ease-out}
+.shelf+.shelf,.shelf+section{margin-top:28px}
+button{font:inherit;color:inherit;border:none;background:transparent;justify-content:center;cursor:pointer;padding:0}
+.card{height:200px;position:relative;flex:0 0 160px;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff21;opacity:.9;outline:0}
+.card svg{position:absolute;top:52px;width:76px;height:76px}
+.card span{position:absolute;bottom:0;height:64px;line-height:64px;font-weight:500;font-size:16px}
+.card.tool{height:52px;border-radius:26px;background:#30435b;justify-content:flex-start;padding-left:20px;gap:12px;font-weight:500}
+.tool svg{position:static;width:24px;height:24px}
+.card.selected{opacity:1;transform:scale(1.05);box-shadow:inset 0 0 0 2px #85e7d3,0 5px 9px #0002}
+#notice{position:absolute;bottom:54px;background:#0c1529f0;padding:9px 20px;border-radius:40px;left:50%;transform:translateX(-50%);font-size:14px}
+.empty{margin-left:48px;height:90px}
+.empty h2{height:36px;font-size:22px}
+.empty small{display:block;line-height:26px;font-size:14px;color:#bbcbdd}
+aside{gap:14px;flex-wrap:wrap;justify-content:space-between;color:#b5c3d4;font-size:13px}
+nav{gap:16px}
+nav button[aria-current=true]{color:#85e7d3}
+@media(max-width:680px){aside{padding:0 14px;justify-content:center;font-size:12px}}
+</style>
+<div id="screen"><main>
+<header><svg aria-hidden="true" width="44" height="32" viewBox="0 0 66 48" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#85E7D3" stroke="none" stroke-width="0" d="M1,12L22,12L16,20L8,20Z M9,23L16,23L13,30Z"/><path fill="#F7FAFF" stroke="none" stroke-width="0" d="M13,36L20,16Q22,9 30,9L49,9Q56,9 58,17L64,36C66,43 59,47 53,42L45,34L32,34L23,42C17,47 11,43 13,36Z"/><path fill="#00000000" stroke="#0C1D42" stroke-width="4" d="M25,22L35,22M30,17L30,27"/><path fill="#0C1D42" stroke="none" stroke-width="0" d="M46.8,19a3.2,3.2 0,1 1,6.4,0a3.2,3.2 0,1 1,-6.4,0"/><path fill="#0C1D42" stroke="none" stroke-width="0" d="M40.8,25a3.2,3.2 0,1 1,6.4,0a3.2,3.2 0,1 1,-6.4,0"/><path fill="#85E7D3" stroke="none" stroke-width="0" d="M49,1L53,1L57,6L45,6Z"/></svg><strong>KGS</strong><em>游戏桌面</em><time>17:30</time><small>86%</small><svg aria-hidden="true" width="23" height="14" viewBox="0 0 30 18" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#00000000" stroke="#F7FAFF" stroke-width="1.7" d="M5,2H22Q25,2 25,5V13Q25,16 22,16H5Q2,16 2,13V5Q2,2 5,2Z M28,7V11"/><rect x="5.2" y="5.1" width="14.6" height="7.8" rx="1.1" fill="#f7faff"/></svg></header>
+<div id="viewport"><div id="content"></div></div>
+<footer><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#85E7D3" stroke="none" stroke-width="0" d="M4,3Q4,1 6,2L14,7Q15,8 14,9L6,14Q4,15 4,13Z"/></svg><span id="current"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#F7FAFF" stroke="none" stroke-width="0" d="M10,1H14Q16,1 16,3V8H21Q23,8 23,10V14Q23,16 21,16H16V21Q16,23 14,23H10Q8,23 8,21V16H3Q1,16 1,14V10Q1,8 3,8H8V3Q8,1 10,1Z"/><path fill="#0C1D42" stroke="none" stroke-width="0" d="M10,12a2,2 0,1 1,4,0a2,2 0,1 1,-4,0"/></svg>移动<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#F7FAFF" stroke="none" stroke-width="0" d="M0.2,12a11.8,11.8 0,1 1,23.6,0a11.8,11.8 0,1 1,-23.6,0"/><path fill="#00000000" stroke="#0C1D42" stroke-width="2.1" d="M8.5,17.4V6.6H12.8C17.3,6.6 17.3,11.8 12.8,11.8H8.5H13.4C18,11.8 18,17.4 13.4,17.4Z"/></svg>返回<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><path fill="#85E7D3" stroke="none" stroke-width="0" d="M0.2,12a11.8,11.8 0,1 1,23.6,0a11.8,11.8 0,1 1,-23.6,0"/><path fill="#00000000" stroke="#0C1D42" stroke-width="2.3" d="M7,17L11.5,6.6H12.5L17,17 M9.1,13.6H14.9"/></svg>确认</footer>
+<div id="notice" hidden></div>
+</main></div>
+<aside><nav><button>M2 网格</button><button>M3 游戏库</button><button>最近游玩</button><button>空库</button></nav>
+<div>设计预览 · 示例数据　方向键移动，回车确认，Esc 返回</div></aside>
+<script>
+const symbols={"recent": "<svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#85E7D3\" stroke-width=\"2\" d=\"M3,10A9,9 0,1 1,4.5,17M2,5L3,10L8,9M12,7V12L16,14\"/></svg>", "race": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"2.8\" d=\"M10,41V7 M10,10C20,0 28,18 40,8V28C29,38 21,19 10,29\"/><path fill=\"#F7FAFF\" stroke=\"none\" stroke-width=\"0\" d=\"M11,11Q15,7 20,9V18Q15,16 11,20Z M20,18L30,22V31L20,27Z M30,13Q35,14 39,10V19Q35,23 30,22Z\"/></svg>", "equalizer": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"3.5\" d=\"M6,20V28 M15,14V34 M24,6V42 M33,12V36 M42,19V29\"/></svg>", "cube": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"2.6\" d=\"M7,14L24,5L41,14V34L24,43L7,34Z M7,14L24,24L41,14 M24,24V43 M16,10L33,19V26\"/></svg>", "gear": "<svg aria-hidden=\"true\" width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#85E7D3\" stroke-width=\"1.8\" d=\"M10,2H14L14.7,4.6L17,5.9L19.5,5.3L21.5,8.7L19.6,10.6V13.4L21.5,15.3L19.5,18.7L17,18.1L14.7,19.4L14,22H10L9.3,19.4L7,18.1L4.5,18.7L2.5,15.3L4.4,13.4V10.6L2.5,8.7L4.5,5.3L7,5.9L9.3,4.6Z\"/><path fill=\"#00000000\" stroke=\"#85E7D3\" stroke-width=\"1.8\" d=\"M8.6,12a3.4,3.4 0,1 1,6.8,0a3.4,3.4 0,1 1,-6.8,0\"/></svg>", "library": "<svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#85E7D3\" stroke-width=\"2.1\" d=\"M4,5H8V20H4Z M11.5,5V20 M14.8,5.8L18.4,5L22,19L18.4,20Z\"/></svg>", "pad": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"2.8\" d=\"M14,11H34Q39,11 41,18L44,32C45,39 39,41 35,37L29,31H19L13,37C9,41 3,39 4,32L7,18Q9,11 14,11Z M12,21H20 M16,17V25\"/><path fill=\"#F7FAFF\" stroke=\"none\" stroke-width=\"0\" d=\"M31.5,19a2,2 0,1 1,4,0a2,2 0,1 1,-4,0M27,23.5a2,2 0,1 1,4,0a2,2 0,1 1,-4,0\"/></svg>", "stick": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"2.7\" d=\"M18,11a6,6 0,1 1,12,0a6,6 0,1 1,-12,0 M24,17V29 M16,23H12L5,33V39Q5,41 7,41H41Q43,41 43,39V33L36,23H32 M5,33H43\"/><path fill=\"#F7FAFF\" stroke=\"none\" stroke-width=\"0\" d=\"M12,28a2,2 0,1 1,4,0a2,2 0,1 1,-4,0\"/></svg>", "orbit": "<svg aria-hidden=\"true\" width=\"64\" height=\"64\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#00000000\" stroke=\"#F7FAFF\" stroke-width=\"2.7\" d=\"M9,24a15,15 0,1 1,30,0a15,15 0,1 1,-30,0 M10,22C-7,42 16,34 29,27C44,19 50,10 36,14\"/></svg>"},palette=['#376a79','#415d83','#575b84','#3a6468','#495b75','#446481'];
+const names=['休闲游戏','极速赛车','星际旅行','方块世界','街机合集','节奏音律','云端探险','弯道竞速','星球漫步','方块拼图','经典街机','音乐时光','迷你乐园','山地越野','深空旅途','空间解谜'];
+const $=s=>document.querySelector(s);
+const resize=()=>{const scale=Math.min(innerWidth/960,(innerHeight-90)/540,1.55);$('#screen').style.width=$('aside').style.width=scale*960+'px';$('#screen').style.height=scale*540+'px';$('main').style.transform='scale('+scale+')'};
+resize();addEventListener('resize',resize);
+let mode=1,rows,r,c,column,posY,timeout;
+function draw(m){
+ mode=m;r=c=column=posY=0;
+ $('#notice').hidden=true;
+ document.querySelectorAll('nav button').forEach((v,i)=>v.setAttribute('aria-current',i===m));
+ const library={name:'游戏库',icon:'library',items:[0,1,2,3,4,5,6,7]},tool={items:[-1]};
+ rows=m===0?[{items:[0,1,2,3,4,5,6,7]},{items:[8,9,10,11,12,13,14,15]}]:m===1?[library,tool]:m===2?[{name:'最近游玩',icon:'recent',items:[2,0,1,4]},library,tool]:[tool];
+ let top=[7,54,8,145][m];
+ let html=m===3?'<div class="empty"><h2>游戏库里还没有游戏</h2><small>安装游戏后，回到桌面就能看到它。</small></div>':'';
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i];row.dx=0;
+  row.heading=row.name?'<section><h2>'+symbols[row.icon]+row.name+'</h2><span id="n'+i+'">1 / '+row.items.length+'</span></section>':'';
+  html+=row.heading+'<div class="shelf" id="s'+i+'">'+row.items.map((v,j)=>{
+   let color=palette[v%6],icon=symbols[['pad','race','orbit','cube','stick','equalizer'][v%6]],label=names[v];
+   return '<button tabindex="-1" data-row="'+i+'" data-column="'+j+'" '+(v<0?'class="card tool">'+symbols.gear+'系统设置':'class="card" style="background:'+color+(m===0?';flex-basis:158px;height:197px':'')+'">'+icon+'<span>'+label+'</span>')+'</button>';
+  }).join('')+'</div>';
+ }
+ const content=$('#content');content.style.paddingTop=top+'px';content.style.transition='none';content.style.transform='';content.innerHTML=html;
+ if(m===0)$('#s1').style.marginTop='24px';
+ content.offsetHeight;content.style.transition='';
+ content.querySelectorAll('button').forEach(el=>el.onclick=()=>{r=+el.dataset.row;c=column=+el.dataset.column;select();activate()});
+ select();
+}
+function select(){
+ const shelf=$('#s'+r),card=shelf.children[c],row=rows[r];
+ document.querySelectorAll('.card').forEach(el=>{el.classList.toggle('selected',el===card);el.style.opacity=el===card?1:(mode===0?.55:.9)});
+ $('#current').textContent=card.textContent;
+ if(row.heading)$('#n'+r).textContent=(c+1)+' / '+row.items.length;
+ const x=48+c*(mode===0?170:172);row.dx=Math.max(x+card.offsetWidth+48-960,Math.min(row.dx,x-48));
+ shelf.style.transform='translateX(-'+row.dx+'px)';
+ posY=mode===2?Math.max(0,shelf.offsetTop+card.offsetHeight+8-433,Math.min(posY,shelf.offsetTop-(row.heading?44:0)-8)):0;
+ $('#content').style.transform='translateY(-'+posY+'px)';
+}
+function activate(){
+ const id=rows[r].items[c];
+ $('#notice').textContent=id<0?'系统设置入口 · 预览模式':'示例包名　preview.game'+id;$('#notice').hidden=false;
+ clearTimeout(timeout);timeout=setTimeout(()=>$('#notice').hidden=true,1400);
+}
+function move(key){
+ const row=rows[r];
+ if(key==='Enter')return activate();
+ if(key==='ArrowLeft'&&c>0)column=--c;
+ if(key==='ArrowRight'&&c+1<row.items.length)column=++c;
+ if(key==='ArrowUp'&&r>0)c=Math.min(column,rows[--r].items.length-1);
+ if(key==='ArrowDown'&&r+1<rows.length)c=Math.min(column,rows[++r].items.length-1);
+ if(key==='Escape'){draw(mode);return}
+ select();
+}
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>draw(i));
+addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape'].includes(event.key)){event.preventDefault();move(event.key)}});
+let start;
+$('#screen').addEventListener('touchstart',e=>start=e.touches[0]);
+$('#screen').addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.max(Math.abs(dx),Math.abs(dy))>16){e.preventDefault();move(Math.abs(dx)>Math.abs(dy)?(dx<0?'ArrowRight':'ArrowLeft'):(dy<0?'ArrowDown':'ArrowUp'))}start=null},{passive:false});
+draw(1);
+</script></html>

@@ -7,11 +7,11 @@
 | 项目 | 当前状态 |
 |---|---|
 | 仓库 | [tonewworld/KGS](https://github.com/tonewworld/KGS)，默认分支 `main`。本机检出路径为 `/Users/KGS`，其他机器使用各自的仓库根目录 |
-| 最新功能提交 | [9122a3c · M1 游戏库数据层](https://github.com/tonewworld/KGS/commit/9122a3c8aebf7bd18122f77ba6c3bbeea357e03a)，已推送。其后的文档提交不改变功能版本 |
-| 已有基础 | M0 骨架和独立焦点算法已存在。M1 代码已实现，**待项目负责人安排验收**。M2 至 M11 尚未实施 |
-| 本轮范围 | 只实现 M1，整理开发和论文计划。按负责人本轮安排，未安装 Android SDK，未构建 APK，未运行单元测试和设备测试。未标记 `m1-done` |
-| 论文进度 | 已整理任务书、[十阶段计划和 SUC001 示例](DELIVERY_PLAN.md)。尚未生成 V01 至 V10 正文，也没有送审记录 |
-| 下一步 | 优先接收 M1 验收结果。若有失败，先记录复现条件并修复。后续开发从 [M2 最小焦点网格](tasks/M2-focus-wiring.md) 开始。今天未接入主页、手柄或卡片渲染 |
+| 最新功能提交 | [a595c5d](https://github.com/tonewworld/KGS/commit/a595c5da7cb8f4cd45f63905972436b93ed7c833) 主页分组和滚动。[daab850](https://github.com/tonewworld/KGS/commit/daab8508e465637a12f642374058574a050cb7a9) 保留可单独检出的 M2 两行网格。两个功能版本均已推送 |
+| 已有基础 | M0 工程与焦点算法。M1 游戏库、M2 焦点接入、M3 主页均已实现，**待负责人验收**。M4 至 M11 待开发 |
+| 本轮范围 | 开发 M2、M3，更新视觉设计与交接资料。仅检查 Java 语法、XML、资源引用和 Git 差异。按负责人安排，未安装 Android SDK，未构建 APK，未运行单元测试或设备测试，暂无设备截图和性能数据 |
+| 论文进度 | 已整理任务书、[十阶段计划及 SUC001、SUC002 示例](DELIVERY_PLAN.md)。V01 至 V03 有对应代码，V01 至 V10 的论文正文和送审记录仍待后续整理 |
+| 下一步 | 接收 M1 至 M3 验收结果，按复现条件处理问题。按仓库顺序，M2 焦点验收通过后再开始 [M4 卡片渲染与缓存](tasks/M4-tile-pipeline.md) |
 
 **本轮没有正在修改的模块。** 若其他人已接手，请先核对远端最新记录和协作分工，避免两人同时改动同一组文件。
 
@@ -62,7 +62,41 @@ adb logcat -d -s KGS:I
 - [ ] 核对空库、重复刷新、扫描失败保留旧值，确认包查询与偏好读写均在后台。
 - [ ] 记录测试版本、设备和问题，验收通过后同步 README、本页和任务书状态。涉及功能修改时另作修复提交。
 
-**M2 起点**　沿用 [FocusEngine](../app/src/main/java/com/kgs/shell/core/focus/FocusEngine.java)，在 `MainActivity` 接入 `HomeView`、`CardView` 和 `InputRouter`。先验证 2 行 8 列网格上的方向、确认、返回和唯一焦点。保留可复现的按键序列及截图。真实分组、滚动和异步数据展示留给 M3。M3 应在扫描完成后通知界面更新，避免启动时只读取一次空快照。
+### M2、M3 代码与交互
+
+| 入口 | 接手时要保留的行为 |
+|---|---|
+| [InputRouter](../app/src/main/java/com/kgs/shell/ui/input/InputRouter.java) 与 [MainActivity](../app/src/main/java/com/kgs/shell/ui/MainActivity.java) | 先拦截方向、确认、返回。方向长按按 90 ms 节流，单次按键不丢弃。确认游戏提示包名并写日志，M5 再接详情和启动。设置卡暂时进入 Android 系统设置，KGS 内置设置在 M7，摇杆在 M8 |
+| [HomeRowBuilder](../app/src/main/java/com/kgs/shell/ui/home/HomeRowBuilder.java) | 启动扫描后通过仓储工作线程的 `readAsync` 读取可见快照，回到前台后重扫。仅显示游戏，按中文名称、包名排序。最近游玩只取时间戳大于零的前八项。当前扫描器的时间戳为零，正常不显示最近游玩行 |
+| [RowFocus](../app/src/main/java/com/kgs/shell/ui/home/RowFocus.java) 与 [HomeView](../app/src/main/java/com/kgs/shell/ui/home/HomeView.java) | 节点按行和包名区分。左右限定在行内，上下只走相邻行，经过短行保留原列。每行记横向偏移，纵向偏移共享。180 ms 减速滚动，快速输入时结束旧动画并直接定位。触控点击确认，滑动切换焦点 |
+| [CardView](../app/src/main/java/com/kgs/shell/ui/home/CardView.java) 与 [资源目录](../app/src/main/res/drawable) | 按负责人最新偏好，保留深蓝渐变、低饱和纯色卡片和线条图标，不加插画背景与封面。选中项放大至 1.05 倍，描边为薄荷色。设备图标按可见范围异步读取，失败时保留矢量图标。M4 继续保持这套外观 |
+| [分组用例](../app/src/test/java/com/kgs/shell/ui/home/HomeRowBuilderTest.java) 与 [跨行用例](../app/src/test/java/com/kgs/shell/ui/home/RowFocusTest.java) | 覆盖排序、去重、空库、最近游玩上限、短行返回、边界和刷新。已编写，待运行 |
+
+[桌面配色图](design/home-preview.png)和[离线交互预览](design/home-preview.html)使用示例名称、时间、电量和图标。用浏览器打开本地 HTML，可切换网格、游戏库、最近游玩和空库。论文中的设备运行证据应在验收时另行采集，保存到 `docs/shots/`。
+
+### 复现步骤与预期结果
+
+先在对应代码版本按本节开头的命令构建、安装和冷启动。以下按键序列分别从首张卡开始。M2 的两行网格只在 `daab850` 中，M3 的 `main` 使用实际扫描数据。详细条目见 [M2 验收](tasks/M2-focus-wiring.md#验收) 和 [M3 验收](tasks/M3-home-layout.md#验收)。
+
+```bash
+# M2，从第 1 行第 1 张移动到第 2 行第 4 张
+adb shell input keyevent 22 22 22 20
+adb shell input keyevent 23
+adb logcat -d -s KGS
+adb exec-out screencap -p > docs/shots/m2-down.png
+
+# M3，准备至少 8 款可识别游戏，从游戏库第 1 张右移 7 次
+adb shell input keyevent 22 22 22 22 22 22 22
+adb exec-out screencap -p > docs/shots/m3-row-scroll.png
+adb shell input keyevent 20 19
+adb shell input keyevent 23
+adb logcat -d -s KGS
+adb exec-out screencap -p > docs/shots/m3-return.png
+```
+
+- M2 预期只有一张卡片高亮，确认提示 `preview.game11`。继续按下仍停在第二行。
+- M3 预期在窄于一整行的窗口中自动滚动，第八张卡片完整可见。下移到系统设置再上移，回到第八张。日志中的 `rows` 数量应与设备相符，`activate` 对应真实包名。
+- 未识别到游戏时应看到空库提示和系统设置。验证首次扫描失败时的提示、安装游戏后返回、触控滑动、屏幕旋转、长按边界以及从设置返回。记录机型、系统、构建版本和实际结果。
 
 ## 5. 每轮开发、提交和交接
 
@@ -86,6 +120,8 @@ git status --short --branch
 | 日期 | 模块及版本 | 变更与提交 | 验收状态 | 下一项 |
 |---|---|---|---|---|
 | 2026-12-17 | M0 | 继承 [da32a64](https://github.com/tonewworld/KGS/commit/da32a6448288ea9b725711141f328303d82b9d75) 骨架、任务书及论文框架 | 沿用仓库状态，本轮未复测 | M1 |
-| 2026-12-17 | M1 / V01 素材 | [9122a3c](https://github.com/tonewworld/KGS/commit/9122a3c8aebf7bd18122f77ba6c3bbeea357e03a) 后台扫描、缓存、隐藏、六个用例和验收步骤 | 已推送，构建及测试待负责人安排 | 验收 M1，随后接入 M2 |
+| 2026-12-17 | M1 / V01 素材 | [9122a3c](https://github.com/tonewworld/KGS/commit/9122a3c8aebf7bd18122f77ba6c3bbeea357e03a) 后台扫描、缓存、隐藏、六个用例和验收步骤 | 已推送，构建及测试待负责人安排 | 补 M1 验收记录 |
+| 2026-12-17 | M2 / V02 素材 | [daab850](https://github.com/tonewworld/KGS/commit/daab8508e465637a12f642374058574a050cb7a9) 两行网格、按键路由、焦点和图标 | 已推送，待构建和验收 | 用网格复核按键与边界 |
+| 2026-12-17 | M3 / V03 素材 | [a595c5d](https://github.com/tonewworld/KGS/commit/a595c5da7cb8f4cd45f63905972436b93ed7c833) 游戏库、行导航、滚动、系统设置入口及空库 | 已推送，待构建和验收 | 补主界面截图和跨行记录，按依赖进入 M4 |
 
 下一条记录沿用上表，注明实际日期、模块、功能提交链接、已验证结果和剩余问题。若下一轮只做验收，在同一模块下追加结果即可。
