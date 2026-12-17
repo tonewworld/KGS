@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">KGS</string>
-    <string name="home_placeholder">KGS shell skeleton\n\n替换本页面：HomeView + FocusEngine</string>
+    <string name="kgs_shell">游戏桌面</string>
+    <string name="kgs_move">移动</string>
+    <string name="kgs_confirm">确认</string>
+    <string name="kgs_back">返回</string>
+    <string name="kgs_empty">游戏库里还没有游戏</string>
+    <string name="kgs_loading">正在整理游戏库…</string>
+    <string name="kgs_charge">%1$d%%</string>
 </resources>

@@ -130,4 +130,27 @@ public class FocusEngineTest {
 
         assertEquals("b", engine.getCurrentId());
     }
+
+    @Test
+    public void twoRowGridKeepsColumnAfterThreeStepsAndStopsAtTheEdges() {
+        for (int i = 0; i < 16; i++) {
+            int x = (i % 8) * 172;
+            int y = (i / 8) * 224;
+            engine.addNode(node("game" + i, i / 8, x, y, x + 160, y + 200));
+        }
+        for (int i = 1; i <= 3; i++) {
+            assertTrue(engine.move(FocusDirection.RIGHT));
+            assertEquals("game" + i, engine.getCurrentId());
+        }
+        assertTrue(engine.move(FocusDirection.DOWN));
+        assertEquals("game11", engine.getCurrentId());
+        assertFalse(engine.move(FocusDirection.DOWN));
+        for (int i = 0; i < 9; i++) {
+            engine.move(FocusDirection.LEFT);
+        }
+        assertEquals("game8", engine.getCurrentId());
+        assertTrue(engine.move(FocusDirection.UP));
+        assertEquals("game0", engine.getCurrentId());
+        assertFalse(engine.move(FocusDirection.LEFT));
+    }
 }

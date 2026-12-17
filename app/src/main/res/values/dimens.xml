@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="kgs_side">48dp</dimen>
+    <dimen name="kgs_header">58dp</dimen>
+    <dimen name="kgs_footer">48dp</dimen>
+</resources>

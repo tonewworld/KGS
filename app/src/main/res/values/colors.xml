@@ -5,4 +5,5 @@
     <color name="kgs_on_bg">#F2F5F8</color>
     <color name="kgs_on_bg_muted">#93A1B0</color>
     <color name="kgs_accent">#5AC8FA</color>
+    <color name="kgs_launcher_bg">#16235A</color>
 </resources>

@@ -1,0 +1,8 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/kgs_launcher_bg" />
+    <foreground>
+        <inset android:drawable="@drawable/kgs_mark"
+            android:insetLeft="21%" android:insetRight="21%"
+            android:insetTop="29%" android:insetBottom="29%" />
+    </foreground>
+</adaptive-icon>

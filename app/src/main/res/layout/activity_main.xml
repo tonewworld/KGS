@@ -1,19 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/kgs_bg">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/kgs_desktop">
 
-    <TextView
-        android:id="@+id/text_placeholder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:lineSpacingExtra="6dp"
-        android:text="@string/home_placeholder"
-        android:textColor="@color/kgs_on_bg_muted"
-        android:textSize="18sp" />
+    <LinearLayout
+        android:id="@+id/kgs_safe_area"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="@dimen/kgs_header"
+            android:paddingHorizontal="@dimen/kgs_side" android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="40dp" android:layout_height="32dp"
+                android:importantForAccessibility="no" android:src="@drawable/kgs_mark" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6dp" android:text="@string/app_name"
+                android:fontFamily="sans-serif-black" android:letterSpacing="0.04"
+                android:textStyle="italic" android:textSize="23sp" android:textColor="#FFFFFF" />
+            <TextView
+                android:id="@+id/kgs_brand_caption"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:paddingStart="14dp" android:text="@string/kgs_shell" android:singleLine="true"
+                android:textSize="13sp" android:textColor="#BBCBDD" android:letterSpacing="0.1"/>
+            <TextClock
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:format12Hour="HH:mm" android:format24Hour="HH:mm"
+                android:textSize="17sp" android:fontFamily="sans-serif-medium"
+                android:textColor="#FFFFFF" />
+            <TextView
+                android:id="@+id/kgs_battery" style="@style/KgsHint"
+                android:drawableEnd="@drawable/kgs_battery" android:visibility="gone" />
+        </LinearLayout>
 
+        <com.kgs.shell.ui.home.HomeView
+            android:id="@+id/kgs_home" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_marginHorizontal="@dimen/kgs_side" android:background="#33FFFFFF" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="@dimen/kgs_footer"
+            android:paddingHorizontal="@dimen/kgs_side" android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/kgs_current"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:drawableStart="@drawable/kgs_pointer" android:drawablePadding="9dp"
+                android:gravity="center_vertical" android:singleLine="true" android:ellipsize="end"
+                android:textColor="#EEF1FF" android:textSize="15sp" android:text="@string/kgs_loading" />
+            <TextView style="@style/KgsHint" android:text="@string/kgs_move" android:drawableStart="@drawable/kgs_dpad"/>
+            <TextView style="@style/KgsHint" android:text="@string/kgs_back" android:drawableStart="@drawable/kgs_b"/>
+            <TextView style="@style/KgsHint" android:text="@string/kgs_confirm" android:drawableStart="@drawable/kgs_a"/>
+        </LinearLayout>
+    </LinearLayout>
 </FrameLayout>
